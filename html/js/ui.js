@@ -18,8 +18,14 @@ function bindEvents() {
   document.getElementById("btn-legacy").addEventListener("click", toggleLegacy);
   document.getElementById("btn-restart").addEventListener("click", restart);
   document.getElementById("btn-reset-game").addEventListener("click", resetGame);
+  document.getElementById("btn-rules").addEventListener("click", () => showRules());
 
   document.addEventListener("keydown", e => {
+    if (document.getElementById("rules-overlay")) {
+      if (e.key === "Escape" || e.key === "h" || e.key === "H" || e.key === "?") hideRules();
+      return; // the rules window swallows game shortcuts while open
+    }
+    if (e.key === "h" || e.key === "H" || e.key === "?") { showRules(); return; }
     if (e.key === "r" || e.key === "R") restart();
     if (e.key === "l" || e.key === "L") toggleLegacy();
     if (e.key === "s" || e.key === "S") saveGame();
@@ -126,7 +132,7 @@ function redraw() {
   // Sprite stage
   const stage = el("div", "enemy-stage");
   stage.id = "enemy-stage";
-  const spr = renderSprite(game.enemy.name, 7);
+  const spr = renderSprite(game.enemy.name, 4);
   spr.id = "enemy-sprite";
   spr.classList.add("enemy-sprite");
   stage.appendChild(spr);
@@ -226,6 +232,19 @@ function redraw() {
   playerSec.appendChild(pileInfo);
   arena.appendChild(playerSec);
   main.appendChild(arena);
+
+  // Big END TURN button right under the battle stage
+  if (!game.inShop && !game.inReward) {
+    const bar = el("div", "end-turn-bar");
+    const btn = document.createElement("button");
+    btn.id = "btn-end-turn-big";
+    btn.className = "btn-end-turn-big";
+    btn.innerHTML = "END TURN <span class='key-hint'>E</span>";
+    btn.title = "End your turn — the enemy acts, then you draw a new hand";
+    btn.addEventListener("click", endTurn);
+    bar.appendChild(btn);
+    main.appendChild(bar);
+  }
 
   // Reward choices
   if (game.inReward && game.rewardChoices.length > 0) {

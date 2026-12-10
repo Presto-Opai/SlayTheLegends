@@ -55,6 +55,7 @@ const _sourceCache = {};
 
 function _sourceCanvas(name) {
   if (_sourceCache[name]) return _sourceCache[name];
+  if (typeof MONSTER_ART !== "undefined" && MONSTER_ART[name]) return (_sourceCache[name] = paintMonster(name));
   const s = (typeof SPRITES !== "undefined") ? SPRITES[name] : null;
   const cv = document.createElement("canvas");
   if (!s) { cv.width = cv.height = 1; _sourceCache[name] = cv; return cv; }
