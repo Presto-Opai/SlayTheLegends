@@ -1,10 +1,10 @@
 // ===================== SPRITE DATA =====================
-// Creatures are 24x24. Symmetric ones are authored as 12-wide left halves
-// and mirrored; asymmetric ones are authored full-width.
+// Creatures are 24x24. Most are authored as complete 12-wide figures and
+// centered in the 24-wide canvas; the others are authored full-width.
 // Names MUST match enemy.name strings in data.js exactly.
 //
 // defSprite(name, rows, opts)
-//   opts.sym  : true (default) -> rows are left halves (<=12 chars), mirrored to 24
+//   opts.sym  : true (default) -> rows are a complete 12-wide figure, centered in 24
 //               false -> rows are full width (<=W chars)
 //   opts.w    : full width for asymmetric sprites (default 24)
 //   opts.pal  : per-sprite palette overrides
@@ -22,8 +22,9 @@ function defSprite(name, rows, opts) {
   const sym = opts.sym !== false;
   let pixels;
   if (sym) {
-    const half = rows.map(r => _pad(r, 12));
-    pixels = mirrorRows(half);
+    // Ces créatures sont dessinées en entier sur 12 colonnes : on les centre dans 24
+    // (avant, elles étaient recopiées en miroir et chaque ennemi s'affichait en double).
+    pixels = rows.map(r => "......" + _pad(r, 12) + "......");
   } else {
     const w = opts.w || 24;
     pixels = rows.map(r => _pad(r, w));
